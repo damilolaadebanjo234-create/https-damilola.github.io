@@ -1,0 +1,158 @@
+/* Modernized site styles — polished layout, nav, hero, cards, forms, and responsiveness */
+:root{
+  --bg: #fff;
+  --text: #111217;
+  --muted: #6b7280;
+  --accent: #e91e63; /* pink */
+  --accent-2: #0ea5e9; /* cyan */
+  --card: #fafafa;
+  --radius: 12px;
+  --shadow: 0 6px 18px rgba(16,24,40,0.08);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color:var(--text); background:linear-gradient(180deg,#fff 0%, #fff 60%); -webkit-font-smoothing:antialiased;
+}
+.container{max-width:1100px; margin:0 auto; padding:0 1.25rem}
+/* Header / Hero */
+.hero{
+  background: linear-gradient(135deg, rgba(233,30,99,0.06), rgba(14,165,233,0.03));
+  padding:2.25rem 0;
+  transition: padding .22s ease, box-shadow .22s ease, backdrop-filter .22s ease, background-color .22s ease, transform .22s ease;
+  position:relative;
+}
+.hero .text{max-width:640px}
+.hero h1{font-size:clamp(1.6rem,3.5vw,2.6rem); margin:0 0 .5rem}
+.hero p{color:var(--muted); margin-bottom:1rem}
+.hero-img{width:380px; max-width:45%; border-radius:var(--radius); box-shadow:var(--shadow); transition: transform .22s ease, width .22s ease}
+
+/* Sticky header styles (applies when JS toggles the class 'sticky' on the header) */
+.hero.sticky{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:70;
+  padding:0.55rem 0;
+  box-shadow: 0 10px 30px rgba(16,24,40,0.12);
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(6px);
+}
+.hero.sticky h1{font-size:1.05rem; margin:0}
+.hero.sticky .text{max-width:520px}
+.hero.sticky .hero-img{transform:scale(.84); width:80px; max-width:none}
+
+/* Ensure sticky header behaves well on small screens */
+@media (max-width:900px){
+  .hero.sticky{padding:0.5rem}
+  .hero.sticky .hero-img{display:none}
+}
+/* Nav */
+.menu-toggle{display:none; background:transparent; border:1px solid rgba(16,24,40,0.06); padding:.45rem .6rem; border-radius:8px; cursor:pointer}
+.menu-toggle .hamburger{width:20px; height:2px; background:var(--text); display:block; position:relative; transition: background .25s ease, transform .25s ease}
+.menu-toggle .hamburger::before,
+.menu-toggle .hamburger::after{
+  content:""; position:absolute; left:0; right:0; height:2px; background:var(--text); transition: transform .25s ease, top .25s ease, opacity .22s ease; transform-origin:center;
+}
+.menu-toggle .hamburger::before{top:-6px}
+.menu-toggle .hamburger::after{top:6px}
+/* Animate to X when nav is open */
+body.nav-open .menu-toggle .hamburger{background:transparent}
+body.nav-open .menu-toggle .hamburger::before{top:0; transform:rotate(45deg)}
+body.nav-open .menu-toggle .hamburger::after{top:0; transform:rotate(-45deg)}
+
+nav{display:flex; gap:.6rem; align-items:center; flex-wrap:wrap}
+nav a{
+  text-decoration:none; color:var(--text); padding:.5rem .85rem; border-radius:999px; font-weight:600; font-size:.95rem;
+  transition: all .18s ease; border:1px solid transparent;
+}
+nav a:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+nav a[href="#booking"]{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#fff; box-shadow:0 6px 20px rgba(233,30,99,0.18);
+}
+
+/* Mobile nav (overlay) */
+.main-nav{display:flex; gap:.6rem}
+.nav-backdrop{display:none}
+
+@media (max-width: 900px){
+  .menu-toggle{display:inline-flex; align-items:center; justify-content:center}
+  .main-nav{position:fixed; top:0; right:0; bottom:0; width:300px; max-width:85vw; background:var(--card); flex-direction:column; padding:2.25rem 1.25rem; gap:1rem; transform:translateX(110%); transition:transform .28s cubic-bezier(.2,.9,.2,1); box-shadow:-20px 20px 40px rgba(16,24,40,0.12); z-index:30}
+  .main-nav a{padding:.8rem 1rem; border-radius:10px; display:block}
+  .nav-backdrop{display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:20; opacity:0; transition:opacity .18s ease}
+  body.nav-open{overflow:hidden}
+  body.nav-open .main-nav{transform:translateX(0)}
+  body.nav-open .nav-backdrop{display:block; opacity:1}
+}
+
+/* Services / Cards */
+.services .cards{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1rem}
+.card{background:var(--card); padding:1.1rem; border-radius:12px; min-width:150px; text-align:center; box-shadow:var(--shadow); transition: transform .18s ease, box-shadow .18s ease}
+.card:hover{transform:translateY(-6px); box-shadow:0 20px 40px rgba(16,24,40,0.08)}
+.card span{display:block; font-size:1.6rem; margin-bottom:.5rem}
+
+/* About / Gallery */
+.about-content{display:flex; gap:1.5rem; align-items:center}
+.about-content img{width:320px; border-radius:12px; object-fit:cover}
+.gallery-images{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap}
+.gallery-images img{width:320px; border-radius:10px}
+
+/* Forms */
+.form{max-width:520px; margin:1rem auto 0; display:flex; flex-direction:column; gap:.6rem}
+.form input, .form select, .form textarea{padding:.85rem; border-radius:10px; border:1px solid #e6e6e9; font-size:1rem}
+.form textarea{min-height:120px; resize:vertical}
+.form button{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#fff; padding:.85rem 1rem; border-radius:10px; border:none; cursor:pointer; font-weight:700}
+.form button:hover{opacity:.97}
+.form-message{padding:.7rem;border-radius:8px}
+.form-message.success{background:#ecfdf5;color:#065f46}
+.form-message.error{background:#fff1f2;color:#9b1c26}
+
+/* Map / Footer */
+.map-container{max-width:900px;margin:0 auto;border-radius:12px;overflow:hidden}
+footer{margin-top:2rem;padding:1rem 0;text-align:center;color:var(--muted);font-size:.95rem}
+
+/* Dark mode toggle */
+#darkModeToggle{border:1px solid rgba(0,0,0,0.06); background:#fff; padding:.45rem .6rem; border-radius:8px; cursor:pointer}
+
+/* Accessibility helpers */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Responsive adjustments */
+@media (max-width: 900px){
+  .hero{padding:1.25rem 0}
+  .hero{display:block}
+  .hero .text{margin-bottom:1rem}
+  .hero-img{width:100%; max-width:380px; margin:0 auto}
+  .about-content{flex-direction:column}
+  .gallery-images img, .card{min-width:220px}
+  nav{justify-content:center}
+}
+
+@media (max-width:480px){
+  nav a{padding:.45rem .6rem; font-size:.9rem}
+  .card{min-width:160px}
+  .form{padding:0 1rem}
+}
+
+/* Small utility tweaks */
+button, input, select, textarea{font-family:inherit}
+
+/* Optional: Visually indicate active section for nav links */
+nav a.active{outline:3px solid rgba(14,165,233,0.12)}
+#darkModeToggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background:#000;
+  color:#0589e0;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+/* Dark mode toggle styles */
+body.light {
+  background: #fff;
+  color: #0f89ec;
+}
